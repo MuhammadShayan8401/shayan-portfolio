@@ -1,5 +1,5 @@
 // Small offline-first service worker: the site shell keeps working without a connection.
-const VERSION = 'shayan-v18'
+const VERSION = 'shayan-v20'
 const CORE = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png']
 
 self.addEventListener('install', (event) => {

@@ -53,8 +53,12 @@ export default function Contact() {
       _honey: honey,
     }
 
+    // Never hang on "Sending…": give up after 25 seconds and offer the email fallback.
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 25000)
     try {
       const res = await fetch(FORM_ENDPOINT, {
+        signal: ctrl.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
@@ -75,10 +79,11 @@ export default function Contact() {
       const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
       setMailto(`mailto:m.shayan.8401@gmail.com?subject=${encodeURIComponent(`Portfolio inquiry from ${name}`)}&body=${body}`)
       setStatus({
-        text: "Couldn't send right now. Your message is kept below; use the button to send it from your email app.",
+        text: "This is taking longer than expected. Your message may still have been delivered. If you don't hear back, use the button below to email me directly.",
         color: '#E5776A',
       })
     } finally {
+      clearTimeout(timer)
       setDisabled(false)
       setTimeout(() => setBtnState('idle'), 4000)
     }
