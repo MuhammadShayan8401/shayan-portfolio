@@ -7,6 +7,7 @@ export default function Contact() {
   const [status, setStatus] = useState({ text: '', color: 'rgba(var(--fg-rgb),.5)' })
   const [btnState, setBtnState] = useState('idle') // idle | sending | sent
   const [disabled, setDisabled] = useState(false)
+  const [mailto, setMailto] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -31,6 +32,12 @@ export default function Contact() {
       return
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setStatus({ text: 'That email address does not look right.', color: '#E5776A' })
+      return
+    }
+
+    setMailto('')
     setDisabled(true)
     setBtnState('sending')
     setStatus({ text: '', color: 'rgba(var(--fg-rgb),.5)' })
@@ -53,17 +60,22 @@ export default function Contact() {
         body: JSON.stringify(payload),
       })
 
-      if (res.ok) {
+      // FormSubmit answers 200 even when the address is not activated yet, so read the body too.
+      const data = await res.json().catch(() => ({}))
+      const accepted = res.ok && data.success !== false && data.success !== 'false'
+      if (accepted) {
         setBtnState('sent')
         setStatus({ text: "Thanks — I'll get back to you soon.", color: '#6FCF97' })
         form.reset()
       } else {
-        throw new Error('Request failed')
+        throw new Error(data.message || 'Request failed')
       }
     } catch {
       setBtnState('idle')
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
+      setMailto(`mailto:m.shayan.8401@gmail.com?subject=${encodeURIComponent(`Portfolio inquiry from ${name}`)}&body=${body}`)
       setStatus({
-        text: "Couldn't send right now — please email me directly at m.shayan.8401@gmail.com.",
+        text: "Couldn't send right now. Your message is kept below; use the button to send it from your email app.",
         color: '#E5776A',
       })
     } finally {
@@ -157,16 +169,16 @@ export default function Contact() {
                 aria-hidden="true"
               />
               <div className="cf-field">
-                <label className="cf-label">Full Name</label>
-                <input className="cf-input" type="text" name="name" placeholder="Your name" required />
+                <label className="cf-label" htmlFor="cf-name">Full Name</label>
+                <input className="cf-input" type="text" name="name" id="cf-name" placeholder="Your name" required />
               </div>
               <div className="cf-field">
-                <label className="cf-label">Email Address</label>
-                <input className="cf-input" type="email" name="email" placeholder="your@email.com" required />
+                <label className="cf-label" htmlFor="cf-email">Email Address</label>
+                <input className="cf-input" type="email" name="email" id="cf-email" placeholder="your@email.com" required />
               </div>
               <div className="cf-field">
-                <label className="cf-label">What are you reaching out about?</label>
-                <select className="cf-input" name="inquiry_type" style={{ WebkitAppearance: 'none', cursor: 'pointer' }}>
+                <label className="cf-label" htmlFor="cf-inquiry_type">What are you reaching out about?</label>
+                <select className="cf-input" name="inquiry_type" id="cf-inquiry_type" style={{ WebkitAppearance: 'none', cursor: 'pointer' }}>
                   <option value="">Select one...</option>
                   <option>Full-Time ML Engineering Role</option>
                   <option>Internship Opportunity</option>
@@ -176,18 +188,21 @@ export default function Contact() {
                 </select>
               </div>
               <div className="cf-field">
-                <label className="cf-label">Message</label>
+                <label className="cf-label" htmlFor="cf-message">Message</label>
                 <textarea
                   className="cf-input"
                   rows="4"
-                  name="message"
+                  name="message" id="cf-message"
                   placeholder="Tell me about your project..."
                   required
                 ></textarea>
               </div>
-              <div style={{ fontSize: 12.5, color: status.color, minHeight: 16, marginBottom: 4 }}>
+              <div role="status" aria-live="polite" style={{ fontSize: 12.5, color: status.color, minHeight: 16, marginBottom: 4 }}>
                 {status.text}
               </div>
+              {mailto && (
+                <a className="cf-mailto" href={mailto}>Open in my email app →</a>
+              )}
               <button className="cf-submit" type="submit" disabled={disabled} style={btnStyle}>
                 {btnLabel}
               </button>

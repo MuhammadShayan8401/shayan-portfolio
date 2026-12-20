@@ -1396,3 +1396,26 @@ body{
 .cert-actions .cert-link{margin-top:0;padding:9px 14px;font-size:14px}
 .cert-li{border-color:#0A66C2!important;color:#0A66C2!important}
 .cert-li:hover{background:#0A66C2!important;color:#fff!important}
+
+button.nav-cv{font:inherit;color:inherit;background:transparent;cursor:none}
+.cv-modal{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:20px;background:rgba(10,8,6,.78);animation:cvFade .2s ease-out}
+.cv-panel{display:flex;flex-direction:column;width:min(860px,100%);max-height:100%;background:rgb(var(--bg-rgb));border:1px solid rgba(var(--fg-rgb),.2);box-shadow:10px 10px 0 #F0B429;animation:cvPop .3s cubic-bezier(.2,1.2,.4,1)}
+.cv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(var(--fg-rgb),.15)}
+.cv-head strong{font:700 13px 'Space Mono',monospace;letter-spacing:.04em}
+.cv-head-actions{display:flex;align-items:center;gap:10px}
+.cv-dl{padding:8px 14px;font-weight:600;font-size:14px;background:#F0B429;color:#1A1612;text-decoration:none;cursor:none}
+.cv-x{width:34px;height:34px;border:1px solid rgba(var(--fg-rgb),.3);background:transparent;color:inherit;cursor:none}
+.cv-scroll{overflow:auto;padding:14px;background:rgba(var(--fg-rgb),.06)}
+.cv-scroll img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+@media(pointer:coarse){.cv-dl,.cv-x,button.nav-cv{cursor:pointer}}
+@media(max-width:520px){.cv-modal{padding:0}.cv-panel{height:100%;box-shadow:none}.cv-head strong{font-size:11px}}
+@keyframes cvFade{from{opacity:0}}
+@keyframes cvPop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+/* mobile menu: scroll when the list is taller than the screen, keep CTAs reachable */
+.mobile-menu{height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+.mobile-menu-ctas button.nav-cv{width:100%;text-align:center}
+@media(max-height:780px){.mobile-menu{padding-top:72px;gap:20px}.mobile-menu ul a{padding:8px 4px;font-size:21px}}
+.cv-dl{white-space:nowrap}
+@media(max-width:520px){.cv-head strong{display:none}.cv-head{justify-content:flex-end}.cv-scroll{touch-action:pan-x pan-y pinch-zoom}}
+
+.cf-mailto{display:inline-block;margin:0 0 12px;font-size:13.5px;font-weight:600;color:#F0B429;text-decoration:underline;text-underline-offset:3px}

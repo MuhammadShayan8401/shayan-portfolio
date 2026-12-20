@@ -5,7 +5,7 @@ import jersey from '../assets/art/r-jersey.webp'
 
 const BASE = import.meta.env.BASE_URL
 const ASSETS = [
-  ...['normal', 'armor'].flatMap((s) => ['open', 'closed', 'idleB', 'duck', 'duckB'].map((k) => `${BASE}assets/runner/sprites/${s}-${k}.webp`)),
+  ...['normal', 'armor', 'silver', 'gold'].flatMap((s) => ['open', 'closed', 'idleB', 'duck', 'duckB'].map((k) => `${BASE}assets/runner/sprites/${s}-${k}.webp`)),
   ...['dia', 'noite'].flatMap((p) => ['skyline', 'obstaculos'].map((n) => `${BASE}assets/runner/${n === 'obstaculos' ? '' : 'bg-'}${n}-${p}.webp`)),
 ]
 

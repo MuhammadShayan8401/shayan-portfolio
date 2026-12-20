@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import ThemeToggle from './ThemeToggle'
 import SoundToggle from './SoundToggle'
 import Logo from './Logo'
+import CvPreview from './CvPreview'
 
 const LINKS = [
   { href: '#about', label: 'About' },
@@ -17,6 +19,7 @@ const LINKS = [
 export default function Navbar({ theme, onToggleTheme }) {
   const navRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [cvOpen, setCvOpen] = useState(false)
   const [activeHref, setActiveHref] = useState('')
 
   // Scrolled background state
@@ -81,13 +84,9 @@ export default function Navbar({ theme, onToggleTheme }) {
       <div className="nav-cta-group">
         <SoundToggle />
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-        <a
-          href="/Muhammad-Shayan-Ahmed-Resume.pdf"
-          download="Muhammad-Shayan-Ahmed-Resume.pdf"
-          className="nav-cv"
-        >
-          Download CV
-        </a>
+        <button type="button" className="nav-cv" onClick={() => setCvOpen(true)}>
+          View CV
+        </button>
         <a href="mailto:m.shayan.8401@gmail.com" className="nav-cta">
           Get In Touch
         </a>
@@ -124,14 +123,9 @@ export default function Navbar({ theme, onToggleTheme }) {
           ))}
         </ul>
         <div className="mobile-menu-ctas">
-          <a
-            href="/Muhammad-Shayan-Ahmed-Resume.pdf"
-            download="Muhammad-Shayan-Ahmed-Resume.pdf"
-            className="nav-cv"
-            onClick={closeMenu}
-          >
-            Download CV
-          </a>
+          <button type="button" className="nav-cv" onClick={() => { closeMenu(); setCvOpen(true) }}>
+            View CV
+          </button>
           <a href="mailto:m.shayan.8401@gmail.com" className="nav-cta" onClick={closeMenu}>
             Get In Touch
           </a>
@@ -139,6 +133,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       </div>
 
       {menuOpen && <div className="mobile-menu-backdrop" onClick={closeMenu}></div>}
+      {cvOpen && createPortal(<CvPreview onClose={() => setCvOpen(false)} />, document.body)}
     </nav>
   )
 }
