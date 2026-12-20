@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import logoS from '../assets/art/logo-s.png'
 import desk from '../assets/art/r-desk.webp'
 import jersey from '../assets/art/r-jersey.webp'
-import banner from '../assets/art/banner.webp'
 
 const BASE = import.meta.env.BASE_URL
 const ASSETS = [
@@ -13,10 +12,10 @@ const ASSETS = [
 const CHAPTERS = [
   { tag: 'Karachi · 2023', title: 'Press start.', text: 'BS Software Engineering at SSUET. A deep fascination with AI and data begins.', img: null },
   { tag: '2024 · Data', title: 'First models.', text: 'Predictive models, BI dashboards and the first deep learning experiments.', img: desk },
-  { tag: '2025 · Build', title: 'Aeterna goes live.', text: 'A production AI interior design platform, plus pneumonia detection and outbreak prediction for healthcare.', img: banner, cls: 'is-wide' },
-  { tag: 'Jul – Sep 2026 · FlyRank AI', title: 'Gearing up.', text: 'ML Engineering intern, remote: problem statements, exploratory analysis and experiment plans with mentors.', img: `${BASE}assets/runner/sprites/armor-open.webp` },
-  { tag: 'Oct 2026 · KunjiSoft', title: 'Bugs are bosses.', text: 'SWE intern on a live factory-monitoring dashboard: real-time reports, CSV export, mobile layouts. Meet OVERFIT-9000.', img: null },
+  { tag: '2025 · Build', title: 'Aeterna goes live.', text: 'Armor on: a production AI interior design platform, plus pneumonia detection and outbreak prediction for healthcare.', img: null },
+  { tag: 'Jun – Sep 2026 · FlyRank AI', title: 'Fuel up.', text: 'ML Engineering intern, remote: problem statements, exploratory analysis and experiment plans with mentors.', img: null },
   { tag: 'Off the clock', title: 'Match day.', text: 'Football on one screen, model training on the other. Same desk, different jersey.', img: jersey },
+  { tag: 'Oct 2026 · KunjiSoft', title: 'Bugs are bosses.', text: 'SWE intern on a live factory-monitoring dashboard: real-time reports, CSV export, mobile layouts. Meet OVERFIT-9000.', img: null },
   { tag: 'Oct 2026 · Pak Angels', title: 'Top Performer.', text: 'Generative and Agentic AI certificate, Cohort 11. Next stop: a full-time ML Engineering role by July 2027.', img: null },
 ]
 // Your own slide art: drop files named slide-1.webp, slide-2.png ... (in chapter order) into src/assets/story/

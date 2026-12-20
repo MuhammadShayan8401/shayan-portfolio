@@ -17,7 +17,7 @@ const ITEMS = [
     desc: 'Launched Aeterna — a production AI interior design platform. Built healthcare AI systems: pneumonia detection and disease outbreak prediction.',
   },
   {
-    year: 'Jul – Sep 2026',
+    year: 'Jun – Sep 2026',
     title: 'ML Engineering Intern, FlyRank AI',
     desc: 'Defining end-to-end ML problem statements, running exploratory data analysis, and documenting ML workflows and experimentation plans with mentors — remote.',
   },

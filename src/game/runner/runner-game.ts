@@ -488,7 +488,7 @@ export class RunnerGame {
     const action = this.gestureAction;
     this.activePointerId = undefined;
     this.gestureAction = 'none';
-    if (action === 'duck') this.stopDuck();
+    if (action === 'duck') this.releaseDuckSoon();
     else if (action === 'none' && this.gameState() === 'running') {
       if (!this.phases.isBossPhase) this.jump();
       else if (performance.now() - this.pointerDownAt <= TAP_MAX_MS) this.fire();
@@ -526,7 +526,15 @@ export class RunnerGame {
     this.gameWindow?.nativeElement.focus();
   }
 
+  private duckTimer?: ReturnType<typeof setTimeout>;
+
+  releaseDuckSoon() {
+    clearTimeout(this.duckTimer);
+    this.duckTimer = setTimeout(() => this.stopDuck(), 380);
+  }
+
   stopDuck() {
+    clearTimeout(this.duckTimer);
     this.isDucking.set(false);
   }
 

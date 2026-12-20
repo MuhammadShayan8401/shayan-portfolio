@@ -1155,3 +1155,19 @@
 .story-card.is-cut .story-art img{width:100%;height:100%;object-fit:contain}
 .story-card.is-cut .story-art{position:relative}
 .story-card.is-cut .story-art img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+.story-card.is-cut .story-art img{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px)}
+@media(max-width:720px){.story-art{max-width:min(100%,340px);margin:0 auto;width:100%}.story-card{justify-items:center}.story-copy{width:100%}}
+
+/* goat centred, all sizes */
+.goat{flex-direction:column;gap:clamp(6px,2vh,16px)}
+.goat-rider{height:min(60%,300px);margin:0 auto}
+.goat-rider .goat-art{object-fit:contain}
+.goat-copy{width:100%}
+@media(max-width:520px){.goat-rider{height:auto;width:min(78%,280px)}}
+/* mobile */
+.runner-canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:560px){
+  .runner-pack{padding:0 8px!important}
+  .rn-hint-keys{display:none}
+}
+@media (pointer:coarse){.rn-hint-keys{display:none}}

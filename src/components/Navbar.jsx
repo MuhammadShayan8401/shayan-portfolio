@@ -9,6 +9,7 @@ const LINKS = [
   { href: '#toolkit', label: 'PDF Toolkit' },
   { href: '#skills', label: 'Skills' },
   { href: '#timeline', label: 'Journey' },
+  { href: '#certifications', label: 'Certificates' },
   { href: '#trophies', label: 'Trophies' },
   { href: '#contact', label: 'Contact' },
 ]

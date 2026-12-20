@@ -11,6 +11,7 @@ import Projects from './components/Projects'
 import Toolkit from './components/Toolkit'
 import Skills from './components/Skills'
 import Timeline from './components/Timeline'
+import Certifications from './components/Certifications'
 import Testimonials from './components/Testimonials'
 import Trophies from './components/Trophies'
 import Preloader from './components/Preloader'
@@ -43,6 +44,7 @@ export default function App() {
       <Toolkit />
       <Skills />
       <Timeline />
+      <Certifications />
       <Testimonials />
       <Trophies onPlay={() => setGameOpen(true)} />
       <Contact />

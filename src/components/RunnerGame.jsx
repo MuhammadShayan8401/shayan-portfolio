@@ -455,7 +455,7 @@ function Overlays({ game, close }) {
       {state === 'ready' && (
         <div className="runner-ready">
           <strong>{COPY.readyTitle}</strong>
-          <span>{COPY.readyHint}</span>
+          <span>{typeof window !== 'undefined' && window.matchMedia?.('(pointer:coarse)').matches ? 'TAP / SWIPE ↑: JUMP · SWIPE ↓: DUCK · GRAB ⚡ TO LEVEL UP' : COPY.readyHint}</span>
           <ModeSwitch game={game} />
         </div>
       )}
