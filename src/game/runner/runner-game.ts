@@ -457,7 +457,8 @@ export class RunnerGame {
     this.activePointerId = event.pointerId;
     this.gestureAction = 'none';
     try {
-      (event.currentTarget as HTMLCanvasElement).setPointerCapture(event.pointerId);
+      // currentTarget is the React root once the event is re-dispatched, so capture on the real target (the canvas)
+      (event.target as Element).setPointerCapture(event.pointerId);
     } catch {}
   }
 
@@ -1146,6 +1147,8 @@ export class RunnerGame {
 
   private updateBattle(realDt: number, dt: number) {
     this.muzzleFlash = Math.max(0, this.muzzleFlash - realDt);
+    // touch: keep a finger held (no swipe) on the screen during a boss fight to auto-fire
+    if (this.activePointerId !== undefined && this.gestureAction === 'none' && this.phases.isBossPhase && performance.now() - this.pointerDownAt > TAP_MAX_MS) this.fire();
     this.hurtAge += realDt;
     for (const event of this.phases.update(realDt, this.score())) this.handlePhaseEvent(event);
     if (this.bossPending && !this.phases.smoking && (this.bossPending === 2 || !this.obstacles.length)) {

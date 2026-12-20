@@ -59,7 +59,7 @@ function BossHud({ hud }) {
             ))}
           </span>
         )}
-        <span className="boss-hint">{COPY.bossHint}</span>
+        <span className="boss-hint">{typeof window !== 'undefined' && window.matchMedia?.('(pointer:coarse)').matches ? 'TAP / HOLD: SHOOT · SWIPE ↑: JUMP' : COPY.bossHint}</span>
       </div>
     </div>
   )
